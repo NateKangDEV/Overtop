@@ -1,0 +1,33 @@
+name: Build DMG
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Overtop.dmg
+        run: ./build-dmg.sh
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Overtop-dmg
+          path: dist/Overtop.dmg
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="build-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" dist/Overtop.dmg \
+            --title "Overtop (build ${GITHUB_RUN_NUMBER})" \
+            --notes "Download Overtop.dmg, open it and drag Overtop to Applications."
