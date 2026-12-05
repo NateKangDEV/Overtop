@@ -3,6 +3,7 @@ import Carbon.HIToolbox
 import ServiceManagement
 
 @main
+@MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private static var shared: AppDelegate?
 
